@@ -1,4 +1,4 @@
-[build-sytem]
+[build-system]
 requires = ["setuptools >= 68"]
 build-backend = "setuptools.build_meta"
 
@@ -27,4 +27,4 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version ="py312"
+target-version ="py314"

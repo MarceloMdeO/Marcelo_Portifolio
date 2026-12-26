@@ -25,11 +25,14 @@ def fetch_bcb_series(series_code: int, start_date: date, end_date: date, max_ret
 
     with httpx.Client(timeout=30.0) as client:
         while current_start <= end_date:
-            current_end = min(current_start + timedelta(365 * 5),
-                              end_date),
+            current_end = min(
+                current_start + timedelta(days = 365 * 5),
+                end_date
+            )
+
             params = {
                 "formato": "json",
-                "dataIncial": current_start.strftime("%d/%m/%Y"),
+                "dataInicial": current_start.strftime("%d/%m/%Y"),
                 "dataFinal": current_end.strftime("%d/%m/%Y"),
             }
 
