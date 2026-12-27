@@ -1,7 +1,6 @@
 import logging
-import time
-from datetime import date, timedelta
 import httpx
+from datetime import date, timedelta
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +42,7 @@ def fetch_bcb_series(series_code: int, start_date: date, end_date: date, max_ret
                     records = response.json()
 
                     if not isinstance(records, list):
-                        raise ValueError("Erro na resposta da API.")
+                        raise TypeError(f"Erro na resposta da API: esperando 'list', mas recebeu '{type(records).__name__}'.")
 
                     all_records.extend(records)
 
