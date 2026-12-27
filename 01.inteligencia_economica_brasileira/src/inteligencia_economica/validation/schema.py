@@ -2,6 +2,7 @@ from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from zoneinfo import ZoneInfo
 
+
 def validate_bcb_records(records: list[dict]) -> dict:
     errors=[]
     seen_dates = set()

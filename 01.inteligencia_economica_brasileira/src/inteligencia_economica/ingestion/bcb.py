@@ -1,6 +1,7 @@
 import logging
-import httpx
 from datetime import date, timedelta
+
+import httpx
 
 logger = logging.getLogger(__name__)
 

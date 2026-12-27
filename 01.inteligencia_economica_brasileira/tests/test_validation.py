@@ -1,4 +1,6 @@
-from inteligencia_economica.validation.schema import validate_bcb_records
+
+import inteligencia_economica.validation.schema
+
 
 def test_valid_reocrds ():
     records = [
@@ -6,7 +8,7 @@ def test_valid_reocrds ():
         {"data": "02/01/2025", "valor": "12.25"}
     ]
 
-    result = validate_bcb_records(records)
+    result = inteligencia_economica.validation.schema.validate_bcb_records(records)
 
     assert result["valid"] is True
     assert result["record_count"] == 2
@@ -18,7 +20,7 @@ def test_duplicate_dates():
         {"data": "01/01/2025", "valor": "12.25"}
     ]
 
-    result = validate_bcb_records(records)
+    result = inteligencia_economica.validation.schema.validate_bcb_records(records)
 
     assert result["valid"] is False
     assert result["error_count"] > 0
@@ -29,12 +31,12 @@ def test_invalid_value():
         {"data": "01/01/2025", "valor": "abc"},
     ]
 
-    result = validate_bcb_records(records)
+    result = inteligencia_economica.validation.schema.validate_bcb_records(records)
 
     assert result["valid"] is False
 
 def test_empty_response():
 
-    result = validate_bcb_records([])
+    result = inteligencia_economica.validation.schema.validate_bcb_records([])
 
     assert result["valid"] is False
