@@ -1,9 +1,8 @@
 import json
 import logging
+import yaml
 from datetime import date
 from pathlib import Path
-import yaml
-
 from inteligencia_economica.ingestion.bcb import fetch_bcb_series
 from inteligencia_economica.storage.bronze import save_bronze
 from inteligencia_economica.validation.schema import validate_bcb_records
