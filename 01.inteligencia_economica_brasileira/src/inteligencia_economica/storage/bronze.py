@@ -1,10 +1,9 @@
 import json
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
-from uuid import uuid4
 
 def save_bronze (records: list[dict], indicator: str, series_code: int, output_dir: str = "data/bronze") -> Path:
-    extraction_time = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H-%M-%S")
+    extraction_time = datetime.now(UTC).strftime("%Y-%m-%d_%H-%M-%S")
 
     folder = (Path(output_dir)/indicator/f"extraction_time={extraction_time}")
 
