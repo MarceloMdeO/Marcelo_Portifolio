@@ -184,3 +184,232 @@ Estimativa de tempo de trabalho de 16 horas dividido em 2 dias de trabalho
 - [ ] CI executar com sucesso
 - [ ] README perminte a reprodução por tercieros
 - [ ] Versão `v.0.1.0`
+
+## Project Chapter 02 | Sprint 02
+
+**Nome:** Data Transformation and Analytical Modeling  
+**Duração estimada:** 2 semanas de trabalho - 40 a 45 horas de trabalho
+
+## 1. Objetivos
+
+### Objetivo principal
+
+Transformar os dados econômicos coletado em conjuntos de dados padronizados que possam ser utilizados para análises e modelagem preditiva.
+
+### Objetivos específicos da Sprint 02
+
+    a. Camada Silver de dados  
+    b. Padronização dos indicadores da base, deixar no mesmo formato todos os dados dos indicadores  
+    c. Tratamentos dos dados, avaliar dados ausentes, duplicados, resolver os problemas dentro da base  
+    d. Criar o armazenamento dos dadso em formato parquet  
+    e. Criar a integração com um banco de dado em SQL no PostgreSQL  
+    f. Modelagem dimensional dos dados  
+    g. Camada Gold de dados  
+    h. Testes de qualidade e integração  
+    i. Preparação da base com integração para o Power BI
+
+## 2. Arquiterura da Sprint 02
+
+```mermaid
+    flowchart TD
+        A[Banco Central] --> B[Ingestão Python]
+        B --> C[Bronze Json Original]
+        C --> D[Transformações Pandas / Python]
+        D --> E[Silver Parquet padronizado]
+        E --> F[PostgreSQL]
+        F --> G[Gold Modelo dimensional]
+        G --> H[Power BI conexão]
+```
+
+## 3. Backlog técnico da Sprint 02
+
+|**ID**|**Atividade**|**Prioridade**|**Estimativa - horas**|
+|------|---------|:----------:|:----------:|
+|IEB-013|Revisar o contrato de dados branze|Alta|1|
+|IEB-014|Criar o módulo de transformação Silver|Alta|3|
+|IEB-015|Padronizar as datas e o valoes|Alta|1,5|
+|IEB-016|Implementar tratamento de duplicações|Alta|1,5|
+|IEB-017|Armazenar Silver em Parquet|Alta|2|
+|IEB-018|Configurar PostgreSQL em Docker|Alta|4|
+|IEB-019|Criar modelo dimensinal SQL|Alta|3|
+|IEB-020|Desenvolver camada Gold|Alta|2|
+|IEB-021|Criar testes de qualidade|Alta|3|
+|IEB-022|Integrar pipeline Bronze -> Gold|Alta|4|
+|IEB-023|Atualizar documentação|Baixa|3|
+
+**Estimativa:** 28 horas de trabalho.
+
+## 4. Organização das atividades
+
+### Enehgenharia de dados
+
+**1. IEB-013**  
+
+Revisar os dados da camada Bronze.  
+Verificar:
+
+- Estrutura dos arquivos JSON gerados
+- Metadados obtidos
+- Formato e periodo das datas
+- Tipos das variaveis nos arquivos
+- Check de duplicações de dados
+- Integridade dos registros
+
+**Entregável:** contrato de dados documentado.
+
+**2. IEB-015 e IEB-015**
+
+Construir o módulo de dados Silver.  
+Criar: arquivo em python em src/inteligencia_economica/transformation/silver.py
+
+- Ler os arquivos na camda Bronze
+- Extrair registros
+- Converter as datas para o formato internacional dd/mm/aaaa
+- Converter valores numéricos para o formato de números
+- Padronizar os nomes das colunas
+- Identificar dados com problemas
+
+Modelo de saída:
+
+|**Coluna**|**Tipo**|
+|----------|:--------:|
+|indicator_code|Integer|
+|reference_date|Date|
+|value|Decimal|
+|source|String|
+|unit|String|
+|estraction_timestamp|Timestamp|
+
+**3. IEB-016**
+
+Impementação da função de verificação e correção da duplicidade de dados.
+Regras:
+
+- Identificar duplicações por indicador e data.
+- Preservar histórico de extrações.
+- Documentar critérios de seleção.
+- Evitar exclusões silenciosas.
+
+**4. IEB-017**
+
+Criar a camada Silver no formato Parquet.
+Criar: arquivo em python em src/inteligenica_economica/storage/silver.py
+
+Resultado esperado:  
+data/
+└── silver/
+    └── bcb/
+        └── selic/
+            └── selic.parquet
+
+### Banco de dados em SQL e modelagem
+
+**5. IEB-018**
+
+Configurar PostgreSQL com Docker Compose
+Criar os arquvios:
+
+- compose.yaml
+- .env.example
+
+Objetivo:
+
+- Criar banco de dados em SQL.
+- Configurar conexção do banco de dados.
+- Testar pesesitência a query.
+- Documentar execução local.
+
+**6. IEB-019**
+
+Contruir o modelo de tableas dimensional
+
+|**Nome tabela**|**Descrição**|
+|---------------|-------------|
+|dim_indicator|Informações sobre os indicadores econômicos|
+|dim_date|Dimensão temporal|
+|fact_economic_indicator|Observações econômicas por indicador e data|
+
+A granularidade original da principal taxa será mantida para futuras agregações.
+
+**7. IEB-020**
+
+Implementar a camda Gold.
+Criar indicadores derivados:
+
+- Valor de fechamento mensal da Selic.
+- Variação em pontos percentuais da taxa.
+- Média mensal.
+- Valor mínimo.
+- Valor máximo.
+- Desvio padrão.
+
+**8. IEB-021 a IEB-023**
+
+Testar, integrar e documentar a sprint 02
+
+Implemntar:
+
+- Testes unitários.
+- Testes de integração.
+- Validação de esquemas.
+- Reconciliação Bronze/Silver.
+- Verificação de duplicações.
+- Execução completa do pipeline.
+- Atualização do README.
+
+## 5. Estrutura de pastas atualizada
+
+brazilian-economic-intelligence/
+│
+├── configs/
+│   └── indicators.yaml
+│
+├── data/
+│   ├── bronze/
+│   ├── silver/
+│   └── gold/
+│
+├── docs/
+│   ├── project_charter.md
+│   ├── architecture.md
+│   └── data_dictionary.md
+│
+├── src/
+│   └── economic_intelligence/
+│       ├── ingestion/
+│       ├── transformation/
+│       │   ├── silver.py
+│       │   └── gold.py
+│       ├── storage/
+│       │   ├── bronze.py
+│       │   └── silver.py
+│       ├── validation/
+│       ├── database/
+│       │   └── connection.py
+│       └── pipelines/
+│           └── economic_pipeline.py
+│
+├── sql/
+│   ├── ddl/
+│   └── marts/
+│
+├── notebooks/
+├── tests/
+├── compose.yaml
+└── README.md
+
+## 6. Critérios de conculsão
+
+A Sprint 02 estará concluída quando as seguintes ativides forem entregues
+
+- [ ] Os dados Bronze forem tranformados corretamente.
+- [ ] A camada Silver estiver armazenada em Parquet.
+- [ ] Datas e valores estiverem padronizados.
+- [ ] As regras de duplicação estiverem documentadas.
+- [ ] O PostgreSQL estiver fucionando.
+- [ ] O modelo dimensional estiver implementado.
+- [ ] A camada Gold apresentar indicadores mensais corretos.
+- [ ] Os resultados validados junto a fonte original.
+- [ ] Passar em todos os testes automatizados.
+- [ ] O pipeline completo puder ser reproduzido.
+- [ ] A documentação o README estiver atualizado.
