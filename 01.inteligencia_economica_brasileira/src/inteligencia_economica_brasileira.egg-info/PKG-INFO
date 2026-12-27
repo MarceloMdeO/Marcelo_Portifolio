@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: inteligencia_economica_brasileira
+Version: 0.1.0
+Summary: Plataforma de inteligência econômica brasileira
+Requires-Python: >=3.14
+Requires-Dist: httpx<1,>=0.27
+Requires-Dist: pandas<4,>=2.2
+Requires-Dist: PyYAML<7,>=6
+Provides-Extra: dev
+Requires-Dist: pytest<10,>=8; extra == "dev"
+Requires-Dist: ruff<1,>=0.9; extra == "dev"

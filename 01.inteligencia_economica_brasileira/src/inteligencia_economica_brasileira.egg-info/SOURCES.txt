@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+src/inteligencia_economica/__init__.py
+src/inteligencia_economica/main.py
+src/inteligencia_economica/ingestion/__init__.py
+src/inteligencia_economica/ingestion/bcb.py
+src/inteligencia_economica/storage/__init__.py
+src/inteligencia_economica/storage/bronze.py
+src/inteligencia_economica/validation/__init__.py
+src/inteligencia_economica/validation/schema.py
+src/inteligencia_economica_brasileira.egg-info/PKG-INFO
+src/inteligencia_economica_brasileira.egg-info/SOURCES.txt
+src/inteligencia_economica_brasileira.egg-info/dependency_links.txt
+src/inteligencia_economica_brasileira.egg-info/requires.txt
+src/inteligencia_economica_brasileira.egg-info/top_level.txt

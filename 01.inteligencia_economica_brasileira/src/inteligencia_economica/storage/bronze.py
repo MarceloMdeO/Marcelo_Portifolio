@@ -4,14 +4,13 @@ from pathlib import Path
 from uuid import uuid4
 
 def save_bronze (records: list[dict], indicator: str, series_code: int, output_dir: str = "data/bronze") -> Path:
-    extraction_time = datetime.now(timezone.utc)
+    extraction_time = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H-%M-%S")
 
-    folder = (Path(output_dir)/"bcb"/indicator/f"extraction_time={extraction_time}")
+    folder = (Path(output_dir)/indicator/f"extraction_time={extraction_time}")
 
     folder.mkdir(parents = True, exist_ok = True)
 
-    filename = (f"{extraction_time:%Y/%m/%dT%H%M%S%fZ}_"
-                f"{uuid4().json}")
+    filename = (f"{extraction_time}")
     filepath = folder / filename
 
     payload = {
@@ -19,7 +18,7 @@ def save_bronze (records: list[dict], indicator: str, series_code: int, output_d
             "source": "Banco Central do Brasil",
             "series_code": series_code,
             "indicador": indicator,
-            "extracted_at": extraction_time.isoformat(),
+            "extracted_at": extraction_time,
             "pipeline_version": "0.1.0",
             "record count": len(records),
         }, "data": records,
