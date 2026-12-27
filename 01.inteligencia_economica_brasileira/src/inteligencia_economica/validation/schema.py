@@ -1,5 +1,6 @@
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
+from zoneinfo import ZoneInfo
 
 def validate_bcb_records(records: list[dict]) -> dict:
     errors=[]
@@ -18,7 +19,7 @@ def validate_bcb_records(records: list[dict]) -> dict:
             continue
 
         try:
-            parsed_date = datetime.strptime(record["data"], "%d/%m/%Y").date()
+            parsed_date = datetime.strptime(record["data"], "%d/%m/%Y").replace(tzinfo=ZoneInfo("America/Sao_Paulo"))
 
             if parsed_date in seen_dates:
                 errors.append(f"Resgistro {index}: data duplicada.")
