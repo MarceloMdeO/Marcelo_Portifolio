@@ -175,15 +175,15 @@ Estimativa de tempo de trabalho de 16 horas dividido em 2 dias de trabalho
 
 ### 14.Check list da Sprint 1
 
-- [ ] Escopo e arquiterura registrados  
-- [ ] Repositorio organizado e funcionado
-- [ ] Ambiente e dependencias reproduzíveis  
-- [ ] Conector de dados reais e fontes oficiais
-- [ ] Armazenamento de dados bronze e metadados
-- [ ] Validações e testes automatizados
-- [ ] CI executar com sucesso
-- [ ] README perminte a reprodução por tercieros
-- [ ] Versão `v.0.1.0`
+- [x] Escopo e arquiterura registrados  
+- [x] Repositorio organizado e funcionado
+- [x] Ambiente e dependencias reproduzíveis  
+- [x] Conector de dados reais e fontes oficiais
+- [x] Armazenamento de dados bronze e metadados
+- [x] Validações e testes automatizados
+- [x] CI executar com sucesso
+- [x] README perminte a reprodução por tercieros
+- [x] Versão `v.0.1.0`
 
 ## Project Chapter 02 | Sprint 02
 
