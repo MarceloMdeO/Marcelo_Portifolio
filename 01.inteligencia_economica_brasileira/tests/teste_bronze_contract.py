@@ -29,11 +29,11 @@ def test_bad_metadata():
     assert not audit_payload(p)['valid']
 
 def test_invalid_json(tmp_path):
-    (tmp_path / 'bad.json').write_text('invalid', enconding = 'utf-8')
+    (tmp_path / 'bad.json').write_text('invalid', encoding = 'utf-8')
     result = audit_directory(tmp_path)
     assert result['failed'] == 1
 
 def test_directory(tmp_path):
-    (tmp_path / 'valid.json').write_text(json.dumps(sample()), enconding = 'utf-8')
+    (tmp_path / 'valid.json').write_text(json.dumps(sample()), encoding = 'utf-8')
     report = audit_directory(tmp_path)
     assert report['passed'] == 1 and report ['failed'] == 0

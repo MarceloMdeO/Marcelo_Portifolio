@@ -8,7 +8,7 @@ from pathlib import Path
 REQUIRED_META = ("source", "series_code", "indicator", "extracted_at", "pipeline_version", "record_count")
 
 def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
-    errors = [],
+    errors = []
     warnings = []
 
     if not isinstance(payload, dict):
@@ -21,7 +21,7 @@ def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
     records = payload.get('data')
 
     if not isinstance(meta, dict):
-        errors.append('metadada deve ser objeto')
+        errors.append('metadata deve ser objeto')
         meta = {}
 
     if not isinstance(records, list):
@@ -41,8 +41,8 @@ def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
     if not isinstance(meta.get('pipeline_version'), str) or not meta.get('pipeline_version', '').strip():
         errors.append('metadata.pipeline_version inválido')
 
-    if not isinstance(meta.get('record_count')) is not int or meta.get('record_count') != len(records):
-        errors.append('metadata.record_count difere de data')
+    if not isinstance(meta.get('record_count'), int) is not int or meta.get('record_count') != len(records):
+        errors.append('metadata.record_count difere de base')
 
     try:
         dt = datetime.fromisoformat(meta['extracted_at'])
@@ -59,13 +59,15 @@ def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
         if not isinstance(row, dict):
             errors.append(f'{prefix}: registro não é objeto')
             continue
-        if not isinstance(row.get('data'), str) or not re.fullmatch(r'\d{2}/\d{2}/\d{4}', row['data']):
+
+        data_str = row('data')
+        if not isinstance(data_str, str) or not re.fullmatch(r'\d{2}/\d{2}/\d{4}', data_str):
             errors.append(f'{prefix}: data ausente ou formato inválido')
         else:
             try:
-                day = datetime.strftime(row['data'], '%d/%m/%Y').date()
+                day = datetime.strptime(data_str, '%d/%m/%Y').date()
                 if day in seen:
-                    errors.append(f'{prefix}: data duplicada {row["data"]}')
+                    errors.append(f'{prefix}: data duplicada {data_str}')
                 if previous and day < previous:
                     warnings.append(f'{prefix}: ordem cronológica decrescente')
 
@@ -77,7 +79,7 @@ def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
         
         raw = row.get('valor')
         if not isinstance(raw, (str, int, float)) or isinstance(raw, bool):
-            errors.appedn(f'{prefix}: valor ausente ou tipo inválido')
+            errors.append(f'{prefix}: valor ausente ou tipo inválido')
         else:
             try:
                 number = Decimal(str(raw).replace(',', '.'))
@@ -88,7 +90,8 @@ def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
 
     if not records:
         warnings.append('data está vazia')
-    return {' valid': not errors, 'record_count': len(records), 'errors': errors, 'warnings': warnings}
+
+    return {'valid': not errors, 'record_count': len(records), 'errors': errors, 'warnings': warnings}
 
 def audit_file(path: Path, *, expected_series: int = 432) -> dict:
 
