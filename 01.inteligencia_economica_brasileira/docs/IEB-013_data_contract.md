@@ -37,8 +37,8 @@ python -m inteligencia_economica.validation.bronze_contract --input data/bronze/
 
 ### Critérios de aceite
 
-- [ ] Testes locais passam.
-- [ ] Todos os arquivos Bronze esperados foram encontrados.
+- [x] Testes locais passam.
+- [x] Todos os arquivos Bronze esperados foram encontrados.
 - [ ] Arquivos aprovados têm estrutura, metadados e registros válidos
 - [ ] Falhas são registradas no relatório e investigadas
 - [ ] O contrato e suas limitações estão documentados no GitHub. 

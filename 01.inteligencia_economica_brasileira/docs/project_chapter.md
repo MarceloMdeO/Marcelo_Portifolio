@@ -402,7 +402,7 @@ brazilian-economic-intelligence/
 
 A Sprint 02 estará concluída quando as seguintes ativides forem entregues
 
-- [ ] Os dados Bronze forem tranformados corretamente.
+- [x] Os dados Bronze forem tranformados corretamente.
 - [ ] A camada Silver estiver armazenada em Parquet.
 - [ ] Datas e valores estiverem padronizados.
 - [ ] As regras de duplicação estiverem documentadas.
