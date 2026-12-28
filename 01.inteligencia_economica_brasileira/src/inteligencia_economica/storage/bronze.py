@@ -10,7 +10,7 @@ def save_bronze (records: list[dict], indicator: str, series_code: int, output_d
 
     folder.mkdir(parents = True, exist_ok = True)
 
-    filename = (f"{extraction_time}")
+    filename = (f"{extraction_time}.json")
     filepath = folder / filename
 
     payload = {
