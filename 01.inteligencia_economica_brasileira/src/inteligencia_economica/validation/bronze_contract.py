@@ -60,7 +60,7 @@ def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
             errors.append(f'{prefix}: registro não é objeto')
             continue
 
-        data_str = row('data')
+        data_str = row.get('data')
         if not isinstance(data_str, str) or not re.fullmatch(r'\d{2}/\d{2}/\d{4}', data_str):
             errors.append(f'{prefix}: data ausente ou formato inválido')
         else:
@@ -111,7 +111,7 @@ def audit_directory(root: Path, *, expectec_series: int = 432) -> dict:
     
     return {'root': str(root), 'total_files': len(files),
             'passed': sum(r['valid'] for r in results),
-            'falied': sum(not r['valid'] for r in results),
+            'failed': sum(not r['valid'] for r in results),
             'files': results}
 
 def main() -> int:
