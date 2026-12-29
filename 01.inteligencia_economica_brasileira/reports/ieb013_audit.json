@@ -1,0 +1,22 @@
+{
+  "root": "data\\bronze\\selic",
+  "total_files": 2,
+  "passed": 2,
+  "failed": 0,
+  "files": [
+    {
+      "file": "data\\bronze\\selic\\extraction_time=2026-12-27_18-04-38\\2026-12-27_18-04-38.json",
+      "valid": true,
+      "record_count": 4018,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "data\\bronze\\selic\\extraction_time=2026-12-27_21-32-22\\2026-12-27_21-32-22.json",
+      "valid": true,
+      "record_count": 4018,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

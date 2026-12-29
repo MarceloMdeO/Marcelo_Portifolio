@@ -1,10 +1,9 @@
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timezone
 from pathlib import Path
 
-
 def save_bronze (records: list[dict], indicator: str, series_code: int, output_dir: str = "data/bronze") -> Path:
-    extraction_time = datetime.now(UTC).strftime("%Y-%m-%d_%H-%M-%S")
+    extraction_time = datetime.now(UTC).strftime("%Y-%m-%d_%H-%M-%S") + ".json"
 
     folder = (Path(output_dir)/indicator/f"extraction_time={extraction_time}")
 
@@ -16,10 +15,9 @@ def save_bronze (records: list[dict], indicator: str, series_code: int, output_d
     payload = {
         "metadata": {
             "source": "Banco Central do Brasil",
-            "series_code": series_code,
-            "indicador": indicator,
-            "extracted_at": extraction_time,
-            "pipeline_version": "0.1.0",
+            "indicator": indicator,
+            "extracted_at": extraction_time.isoformat(),
+            "pipeline_version": "0.2.0",
             "record count": len(records),
         }, "data": records,
     }

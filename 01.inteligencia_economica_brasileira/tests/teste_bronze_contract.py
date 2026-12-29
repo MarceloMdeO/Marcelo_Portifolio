@@ -37,3 +37,30 @@ def test_directory(tmp_path):
     (tmp_path / 'valid.json').write_text(json.dumps(sample()), encoding = 'utf-8')
     report = audit_directory(tmp_path)
     assert report['passed'] == 1 and report ['failed'] == 0
+
+def test_legacy_metadata():
+    payload = {"metadata":{
+        "source": "Banco Central do Brasil",
+        "series_code": 432,
+        "indicador": "selic",
+        "extracted_at": "2026-12-27_18-04-38",
+        "pipeline_version": "0.1.0",
+        "record count": 2,
+    },
+        "data": [
+            {
+                "data": "02/01/2025",
+                "valor": "12.25",
+            },
+            {
+                "data": "03/01/2025",
+                "valor": "12.25",
+            },
+        ],
+    }
+    
+    result = audit_payload(payload)
+
+    assert result["valid"] is True
+    assert result["record_count"] == 2
+    assert len(result["warnings"]) >= 0

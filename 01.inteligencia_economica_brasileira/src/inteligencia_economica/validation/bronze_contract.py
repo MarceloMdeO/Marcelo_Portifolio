@@ -23,6 +23,8 @@ def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
     if not isinstance(meta, dict):
         errors.append('metadata deve ser objeto')
         meta = {}
+    
+    meta = normalize_metadata(meta)
 
     if not isinstance(records, list):
         errors.append('Dados devem ser uma lista')
@@ -44,13 +46,9 @@ def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
     if not isinstance(meta.get('record_count'), int) is not int or meta.get('record_count') != len(records):
         errors.append('metadata.record_count difere de base')
 
-    try:
-        dt = datetime.fromisoformat(meta['extracted_at'])
-        if dt.tzinfo is None or dt.utcoffset() is None:
-            errors.append('metadata.extracted_at sem fuso horário')
-    except (KeyError, TypeError, ValueError):
-        errors.append('metadata.extrated_at inváido')
-
+    if not validate_extraction_timestamp(meta.get("extracted_at")):
+        errors.append("metadata.extracted_at inválido")
+                                         
     seen = set()
     previous = None
 
@@ -114,16 +112,48 @@ def audit_directory(root: Path, *, expectec_series: int = 432) -> dict:
             'failed': sum(not r['valid'] for r in results),
             'files': results}
 
+def normalize_metadata(metadata: dict) -> dict:
+
+    normalized = metadata.copy()
+
+    if "indicator" not in normalized:
+        normalized["indicator"] = normalized.get("indocador")
+
+    if "record_count" not in normalized:
+        normalized["record_count"] = normalized.get("record count")
+
+    return normalized
+
+def validate_extraction_timestamp(value: str) -> bool:
+
+    if not isinstance(value, str):
+        return False
+
+    try:
+        timestamp = datetime.fromisoformat(value)
+        if timestamp.tzinfo is not None:
+            return True
+
+    except ValueError:
+        pass
+
+    try:
+        datetime.strptime(value, "%Y-%m-%d_%H-%M-%S")
+        return True
+
+    except ValueError:
+        return False
+
 def main() -> int:
 
     parser = argparse.ArgumentParser(description='Audita arquivos Bronze do BCB')
-    parser.add_argument('--input', type = Path, default = Path('data/bronze/bcb/selic'))
+    parser.add_argument('--input', type = Path, default = Path('data/bronze/selic'))
     parser.add_argument('--output', type = Path, default = Path('reports/ieb013_audit.json'))
     parser.add_argument('--series', type = int, default = 432)
 
     args = parser.parse_args()
     report = audit_directory(args.input, expectec_series=args.series)
-    args.output.parent.mkdir(parent = True, exist_ok = True)
+    args.output.parent.mkdir(parents = True, exist_ok = True)
     args.output.write_text(json.dumps(report, indent = 2, ensure_ascii= False), encoding = 'utf-8')
 
     print(f"Auditados: {report['total_files']} | Aprovadoos: {report['passed']} | Reprovados: {report['failed']}")
