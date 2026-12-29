@@ -39,6 +39,6 @@ python -m inteligencia_economica.validation.bronze_contract --input data/bronze/
 
 - [x] Testes locais passam.
 - [x] Todos os arquivos Bronze esperados foram encontrados.
-- [ ] Arquivos aprovados têm estrutura, metadados e registros válidos
-- [ ] Falhas são registradas no relatório e investigadas
-- [ ] O contrato e suas limitações estão documentados no GitHub. 
+- [x] Arquivos aprovados têm estrutura, metadados e registros válidos
+- [x] Falhas são registradas no relatório e investigadas
+- [x] O contrato e suas limitações estão documentados no GitHub. 
