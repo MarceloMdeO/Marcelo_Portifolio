@@ -15,8 +15,8 @@ def transform_bronze_file(filepath: Path) -> pd.DataFrame:
     if not validation["valid"]:
         raise ValueError(
             f"Arquivo Bronze inválido: {filepath}\n"
-            f"Erros: {validation['errors']}"
-        )
+            f"Erros: {validation['errors']}")
+    
     metadata = payload["metadata"]
     records = payload["data"]
 
@@ -25,21 +25,11 @@ def transform_bronze_file(filepath: Path) -> pd.DataFrame:
     df = pd.DataFrame(records)
 
     if df.empty:
-        raise ValueError(
-            f"Arquivo sem registros: {filepath}"
-        )
+        raise ValueError(f"Arquivo sem registros: {filepath}")
 
-    df = df.rename(
-        columns={
-            "data": "reference_date",
-            "valor": "value",
-        }
-    )
+    df = df.rename(columns={"data": "reference_date", "valor": "value"})
 
-    df["reference_date"] = pd.to_datetime(
-        df["refernce_date"],
-        format = "%d/%m/%Y",
-        errors = "raise")
+    df["reference_date"] = pd.to_datetime(df["reference_date"], format = "%d/%m/%Y", errors = "raise")
 
     df["value"] = pd.to_numeric(
         df["value"].astype(str).str.replace(",", ".", regex= False),
@@ -63,7 +53,7 @@ def transform_bronze_file(filepath: Path) -> pd.DataFrame:
             "unit",
             "source",
             "extraction_timestamp_raw",
-            "sourcee_file",
+            "source_file",
         ]
     ]
 
@@ -72,15 +62,11 @@ def build_silver_history(bronze_dir: Path) -> pd.DataFrame:
     files = sorted(bronze_dir.rglob("*.json"))
 
     if not files:
-        raise FileNotFoundError(
-             f"Nenhum JSON encontrado em {bronze_dir}"
-        )
+        raise FileNotFoundError(f"Nenhum JSON encontrado em {bronze_dir}")
 
-    frames = [transform_bronze_file(filepath) for filepath in files]
+    frames = [transform_bronze_file(pathfile) for pathfile in files]
 
-    history = pd.concat(
-        frames,
-        ignore_index=True)
+    history = pd.concat(frames, ignore_index=True)
 
     history = history.sort_values(
         [
@@ -98,7 +84,7 @@ def build_silver_current(history: pd.dataFrame) -> pd.DataFrame:
         [
             "indicator_code",
             "reference_date",
-            "extranction_timestamp_raw",
+            "extraction_timestamp_raw",
             "source_file"
         ]
     )

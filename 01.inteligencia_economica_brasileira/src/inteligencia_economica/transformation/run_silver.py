@@ -5,7 +5,7 @@ from inteligencia_economica.transformation.silver import build_silver_current, b
 
 def main():
     bronze_dir = Path("data/bronze/selic")
-    silver_dir = Path("data/silve/selic")
+    silver_dir = Path("data/silver/selic")
 
     silver_dir.mkdir(parents= True, exist_ok= True)
 
@@ -13,13 +13,14 @@ def main():
     current = build_silver_current(history)
 
     history_path = silver_dir / "selic_history.parquet"
-    current_path = silver_dir / "selic_current_parquet"
+    current_path = silver_dir / "selic_current.parquet"
 
     history.to_parquet(history_path, engine="pyarrow", index=False)
+    current.to_parquet(current_path, engine="pyarrow", index=False)
 
-    save_current = d.read_parquet(current_path)
+    save_current = pd.read_parquet(current_path)
 
-    d.testing.assert_frame_equal(current, save_current)
+    pd.testing.assert_frame_equal(current, save_current)
 
     print("Transformação concluída!")
     print(f"Registros históricos: {len(history)}")
