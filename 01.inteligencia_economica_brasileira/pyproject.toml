@@ -17,6 +17,7 @@ dependencies = [
 dev = [
     "pytest >= 8, < 10",
     "ruff >= 0.9, < 1",
+    "pyarrow = 26.01"
 ]
 
 [tool.setuptools.packages.find]
