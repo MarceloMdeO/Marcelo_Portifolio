@@ -1,5 +1,7 @@
 import json
+
 from inteligencia_economica.validation.bronze_contract import audit_directory, audit_payload
+
 
 def sample():
     return {'metadata': {'source': 'Banco Central do Brasil', 'series_code': 432, 'indicator': 'selic', 'extracted_at': '2026-12-25T12:00:00+00:00', 'pipeline_version': '0.1.0', 'record_count':2},
@@ -63,4 +65,4 @@ def test_legacy_metadata():
 
     assert result["valid"] is True
     assert result["record_count"] == 2
-    assert len(result["warnings"]) >= 0
+    assert len(result["warnings"]) > 0

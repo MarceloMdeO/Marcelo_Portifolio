@@ -1,7 +1,7 @@
 import argparse
 import json
 import re
-from datetime import date, datetime
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -63,7 +63,7 @@ def audit_payload(payload: object, *, expeced_series: int = 432) -> dict:
             errors.append(f'{prefix}: data ausente ou formato inválido')
         else:
             try:
-                day = datetime.strptime(data_str, '%d/%m/%Y').date()
+                day = datetime.strptime(data_str, '%d/%m/%Y').replace(tzinfo=timezone).astimezone(timezone)
                 if day in seen:
                     errors.append(f'{prefix}: data duplicada {data_str}')
                 if previous and day < previous:
@@ -138,7 +138,7 @@ def validate_extraction_timestamp(value: str) -> bool:
         pass
 
     try:
-        datetime.strptime(value, "%Y-%m-%d_%H-%M-%S")
+        datetime.strptime(value, "%Y-%m-%d_%H-%M-%S").replace(tzinfo=timezone).astimezone(timezone)
         return True
 
     except ValueError:

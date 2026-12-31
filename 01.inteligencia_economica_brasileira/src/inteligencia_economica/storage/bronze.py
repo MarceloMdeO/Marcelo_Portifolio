@@ -1,6 +1,7 @@
 import json
-from datetime import UTC, datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+
 
 def save_bronze (records: list[dict], indicator: str, series_code: int, output_dir: str = "data/bronze") -> Path:
     extraction_time = datetime.now(UTC).strftime("%Y-%m-%d_%H-%M-%S") + ".json"

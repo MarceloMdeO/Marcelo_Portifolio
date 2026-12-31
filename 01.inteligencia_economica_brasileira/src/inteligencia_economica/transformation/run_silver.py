@@ -1,7 +1,9 @@
-import pandas as pd
 from pathlib import Path
 
+import pandas as pd
+
 from inteligencia_economica.transformation.silver import build_silver_current, build_silver_history
+
 
 def main():
     bronze_dir = Path("data/bronze/selic")

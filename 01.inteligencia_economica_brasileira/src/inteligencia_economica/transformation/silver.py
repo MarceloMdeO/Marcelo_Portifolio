@@ -5,6 +5,7 @@ import pandas as pd
 
 from inteligencia_economica.validation.bronze_contract import audit_payload
 
+
 def transform_bronze_file(filepath: Path) -> pd.DataFrame:
 
     with filepath.open("r", encoding = "utf-8") as file:
